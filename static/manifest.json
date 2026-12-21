@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "FeedChanger",
+  "version": "0.1.0",
+  "description": "Mix learning resources into YouTube and X Home, set an end date, and measure which suggestions you open.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html", "default_title": "FeedChanger" },
+  "options_page": "index.html",
+  "background": { "service_worker": "worker.js" },
+  "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://x.com/*"],
+      "js": ["feed.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["covers.webp"], "matches": ["https://www.youtube.com/*", "https://x.com/*"] }
+  ]
+}
